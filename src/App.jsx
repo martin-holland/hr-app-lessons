@@ -9,7 +9,7 @@ function App() {
     name: "John Smith",
     title: "Senior Software Engineer",
     salary: 7000,
-    phone: "(555) 123-4567",
+    phone: "0451234567",
     email: "john.smith@company.com",
     animal: "Golden Retriever",
   };
