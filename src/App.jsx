@@ -27,6 +27,14 @@ function App() {
     setEmployees([...employees, newEmployee]);
   };
 
+  const handleUpdateEmployee = (updatedEmployee) => {
+    setEmployees(
+      employees.map((emp) =>
+        emp.id === updatedEmployee.id ? updatedEmployee : emp
+      )
+    );
+  };
+
   return (
     <BrowserRouter>
       <div>
@@ -38,7 +46,10 @@ function App() {
               element={
                 <div>
                   <h1 className={styles.h1}>Employee Information</h1>
-                  <PersonList employees={employees} />
+                  <PersonList
+                    employees={employees}
+                    onUpdateEmployee={handleUpdateEmployee}
+                  />
                 </div>
               }
             />
