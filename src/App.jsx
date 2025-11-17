@@ -1,15 +1,27 @@
-import { useState } from "react";
+import axios from "axios";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import About from "./components/About";
 import AddEmployee from "./components/AddEmployee";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import PersonList from "./components/PersonList";
-import { employees as initialEmployees } from "./data";
 import * as styles from "./index.css";
 
 function App() {
-  const [employees, setEmployees] = useState(initialEmployees);
+  const [employees, setEmployees] = useState([]);
+
+  useEffect(() => {
+    const fetchEmployees = async () => {
+      try {
+        const response = await axios.get("http://localhost:3001/employees");
+        setEmployees(response.data);
+      } catch (error) {
+        console.error("Error fetching employees:", error);
+      }
+    };
+    fetchEmployees();
+  }, []);
 
   const handleAddEmployee = (newEmployee) => {
     setEmployees([...employees, newEmployee]);

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import * as styles from "../index.css";
 
 function AddEmployee({ onAddEmployee }) {
@@ -24,10 +25,9 @@ function AddEmployee({ onAddEmployee }) {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newEmployee = {
-      id: Date.now(),
       name: formData.name,
       title: formData.title,
       salary: Number(formData.salary),
@@ -39,8 +39,16 @@ function AddEmployee({ onAddEmployee }) {
       department: formData.department,
       skills: formData.skills.split(",").map((skill) => skill.trim()),
     };
-    onAddEmployee(newEmployee);
-    navigate("/");
+    try {
+      const response = await axios.post(
+        "http://localhost:3001/employees",
+        newEmployee
+      );
+      onAddEmployee(response.data);
+      navigate("/");
+    } catch (error) {
+      console.error("Error adding employee:", error);
+    }
   };
 
   return (
