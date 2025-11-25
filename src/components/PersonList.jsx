@@ -16,4 +16,3 @@ function PersonList({ employees, onUpdateEmployee }) {
 }
 
 export default PersonList;
-
